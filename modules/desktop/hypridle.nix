@@ -1,0 +1,28 @@
+{
+  flake.modules.nixos.hypridle = { pkgs, ... }: {
+    environment.systemPackages = [
+      pkgs.hypridle
+    ];
+  };
+
+  flake.modules.homeManager.hypridle = {
+    xdg.configFile."hypr/hypridle.conf".text = ''
+      general {
+        lock_cmd = pidof hyprlock || hyprlock
+        before_sleep_cmd = loginctl lock-session
+        after_sleep_cmd = hyprctl dispatch 'hl.dsp.dpms({ action = "enable" })'
+        inhibit_sleep = 3
+      }
+
+      listener {
+        timeout = 300
+        on-timeout = loginctl lock-session
+      }
+
+      listener {
+        timeout = 600
+        on-timeout = systemctl suspend
+      }
+    '';
+  };
+}

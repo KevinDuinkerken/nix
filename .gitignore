@@ -1,0 +1,25 @@
+# Nix build outputs
+result
+result-*
+
+# Direnv
+.direnv/
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Editor temporary files
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
