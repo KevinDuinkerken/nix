@@ -47,6 +47,7 @@
           fonts
           fuzzel
           git
+          gnome-keyring
           gtk
           hypridle
           hyprland
