@@ -18,9 +18,19 @@
 
             if [ "$confirmation" = "Yes" ]; then
               case "$choice" in
-                Suspend) systemctl suspend ;;
-                Reboot) systemctl reboot ;;
-                Shutdown) systemctl poweroff ;;
+                Suspend)
+                  systemctl suspend
+                  ;;
+                Reboot)
+                  ${pkgs.hyprshutdown}/bin/hyprshutdown \
+                    --top-label "Restarting..." \
+                    --post-cmd "systemctl reboot"
+                  ;;
+                Shutdown)
+                  ${pkgs.hyprshutdown}/bin/hyprshutdown \
+                    --top-label "Shutting down..." \
+                    --post-cmd "systemctl poweroff"
+                  ;;
               esac
             fi
             ;;

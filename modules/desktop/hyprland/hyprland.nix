@@ -3,7 +3,11 @@
     programs.hyprland.enable = true;
   };
 
-  flake.modules.homeManager.hyprland = { config, lib, ... }: {
+  flake.modules.homeManager.hyprland = { config, lib, pkgs, ... }: {
+    home.packages = [
+      pkgs.hyprshutdown
+    ];
+
     xdg.configFile."hypr/hyprland.lua".source = ./hyprland.lua;
 
     xdg.configFile."hypr/theme.lua".text = ''
