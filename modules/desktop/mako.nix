@@ -1,11 +1,14 @@
 {
-  flake.modules.homeManager.mako = { config, ... }:
+  flake.modules.homeManager.mako = { config, pkgs, ... }:
 
     let
       colors = config.theme.colors;
     in
 
     {
+      xdg.configFile."systemd/user/graphical-session.target.wants/mako.service".source =
+        "${pkgs.mako}/share/systemd/user/mako.service";
+
       services.mako = {
         enable = true;
 
