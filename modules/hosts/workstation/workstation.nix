@@ -32,7 +32,8 @@
     networking.hostName = "workstation-test";
     system.stateVersion = "26.11";
 
-    home-manager.users.kevin = { lib, pkgs, ... }:
+    home-manager.users.kevin =
+      { lib, pkgs, ... }:
 
       let
         signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBPrCajHo4ZZ5QsQOQF2cCfslTa9avYDIJtQd3OJs6oV";
@@ -84,10 +85,9 @@
       };
   };
 
-  flake.nixosConfigurations.workstation-test =
-    inputs.nixpkgs.lib.nixosSystem {
-      modules = [
-        config.flake.modules.nixos.workstation
-      ];
-    };
+  flake.nixosConfigurations.workstation-test = inputs.nixpkgs.lib.nixosSystem {
+    modules = [
+      config.flake.modules.nixos.workstation
+    ];
+  };
 }

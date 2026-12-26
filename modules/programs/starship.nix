@@ -12,16 +12,14 @@
       enableBashIntegration = false;
       enableZshIntegration = true;
 
-      configPath =
-        "${config.xdg.configHome}/starship/starship.toml";
+      configPath = "${config.xdg.configHome}/starship/starship.toml";
 
       settings = {
         add_newline = true;
 
         palette = "desktop";
 
-        palettes.desktop =
-          lib.mapAttrs (_: color: "#${color}") config.theme.colors;
+        palettes.desktop = lib.mapAttrs (_: color: "#${color}") config.theme.colors;
 
         format = lib.concatStrings [
           "$username"

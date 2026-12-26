@@ -1,5 +1,6 @@
 {
-  flake.modules.homeManager.alacritty = { config, ... }:
+  flake.modules.homeManager.alacritty =
+    { config, ... }:
 
     let
       colors = config.theme.colors;

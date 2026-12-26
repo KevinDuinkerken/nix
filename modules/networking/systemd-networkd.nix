@@ -10,7 +10,7 @@
       enable = true;
 
       settings.Resolve = {
-        FallbackDNS = [];
+        FallbackDNS = [ ];
         LLMNR = false;
         MulticastDNS = false;
       };

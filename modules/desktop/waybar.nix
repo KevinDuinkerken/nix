@@ -1,5 +1,6 @@
 {
-  flake.modules.homeManager.waybar = { config, pkgs, ... }:
+  flake.modules.homeManager.waybar =
+    { config, pkgs, ... }:
 
     let
       colors = config.theme.colors;

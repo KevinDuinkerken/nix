@@ -3,7 +3,8 @@
     programs.hyprlock.enable = true;
   };
 
-  flake.modules.homeManager.hyprlock = { config, pkgs, ... }:
+  flake.modules.homeManager.hyprlock =
+    { config, pkgs, ... }:
 
     let
       colors = config.theme.colors;

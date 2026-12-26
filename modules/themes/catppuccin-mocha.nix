@@ -33,85 +33,89 @@ in
 
 {
   flake.modules.nixos.catppuccin-mocha =
-    { config, lib, pkgs, ... }: {
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
+    {
 
-      services.displayManager.regreet =
-        lib.mkIf config.services.displayManager.regreet.enable {
-          cursorTheme = {
-            name = "catppuccin-mocha-mauve-cursors";
-            package = pkgs.catppuccin-cursors.mochaMauve;
-          };
-
-          font = {
-            name = "Inter";
-            package = pkgs.inter;
-            size = 14;
-          };
-
-          iconTheme = {
-            name = "Papirus-Dark";
-            package = pkgs.papirus-icon-theme;
-          };
-
-          theme = {
-            name = "adw-gtk3-dark";
-            package = pkgs.adw-gtk3;
-          };
-
-          settings = {
-            background = {
-              path = toString
-                pkgs.nixos-artwork.wallpapers.catppuccin-mocha.gnomeFilePath;
-
-              fit = "Cover";
-            };
-
-            GTK.application_prefer_dark_theme = true;
-          };
-
-          extraCss = ''
-            @define-color accent_color #${colors.mauve};
-            @define-color accent_bg_color #${colors.mauve};
-            @define-color accent_fg_color #${colors.base};
-
-            frame.background {
-              background-color: #${colors.base};
-              color: #${colors.text};
-              border-radius: 12px;
-              box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
-            }
-
-            entry {
-              background-color: #${colors.surface0};
-              color: #${colors.text};
-              border: 1px solid #${colors.surface1};
-              border-radius: 8px;
-            }
-
-            entry:focus {
-              border-color: #${colors.mauve};
-            }
-
-            button {
-              background-color: #${colors.surface0};
-              color: #${colors.text};
-              border-radius: 8px;
-            }
-
-            button:hover {
-              background-color: #${colors.surface1};
-            }
-
-            button.suggested-action {
-              background-color: #${colors.mauve};
-              color: #${colors.base};
-            }
-
-            button.suggested-action:hover {
-              background-color: #${colors.lavender};
-            }
-          '';
+      services.displayManager.regreet = lib.mkIf config.services.displayManager.regreet.enable {
+        cursorTheme = {
+          name = "catppuccin-mocha-mauve-cursors";
+          package = pkgs.catppuccin-cursors.mochaMauve;
         };
+
+        font = {
+          name = "Inter";
+          package = pkgs.inter;
+          size = 14;
+        };
+
+        iconTheme = {
+          name = "Papirus-Dark";
+          package = pkgs.papirus-icon-theme;
+        };
+
+        theme = {
+          name = "adw-gtk3-dark";
+          package = pkgs.adw-gtk3;
+        };
+
+        settings = {
+          background = {
+            path = toString pkgs.nixos-artwork.wallpapers.catppuccin-mocha.gnomeFilePath;
+
+            fit = "Cover";
+          };
+
+          GTK.application_prefer_dark_theme = true;
+        };
+
+        extraCss = ''
+          @define-color accent_color #${colors.mauve};
+          @define-color accent_bg_color #${colors.mauve};
+          @define-color accent_fg_color #${colors.base};
+
+          frame.background {
+            background-color: #${colors.base};
+            color: #${colors.text};
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+          }
+
+          entry {
+            background-color: #${colors.surface0};
+            color: #${colors.text};
+            border: 1px solid #${colors.surface1};
+            border-radius: 8px;
+          }
+
+          entry:focus {
+            border-color: #${colors.mauve};
+          }
+
+          button {
+            background-color: #${colors.surface0};
+            color: #${colors.text};
+            border-radius: 8px;
+          }
+
+          button:hover {
+            background-color: #${colors.surface1};
+          }
+
+          button.suggested-action {
+            background-color: #${colors.mauve};
+            color: #${colors.base};
+          }
+
+          button.suggested-action:hover {
+            background-color: #${colors.lavender};
+          }
+        '';
+      };
     };
 
   flake.modules.homeManager.catppuccin-mocha = { pkgs, ... }: {
@@ -121,7 +125,6 @@ in
 
     theme.colors = colors;
 
-    theme.wallpaper =
-      pkgs.nixos-artwork.wallpapers.catppuccin-mocha.gnomeFilePath;
+    theme.wallpaper = pkgs.nixos-artwork.wallpapers.catppuccin-mocha.gnomeFilePath;
   };
 }

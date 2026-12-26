@@ -1,5 +1,6 @@
 {
-  flake.modules.homeManager.mako = { config, pkgs, ... }:
+  flake.modules.homeManager.mako =
+    { config, pkgs, ... }:
 
     let
       colors = config.theme.colors;

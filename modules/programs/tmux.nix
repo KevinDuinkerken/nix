@@ -1,5 +1,6 @@
 {
-  flake.modules.homeManager.tmux = { config, ... }:
+  flake.modules.homeManager.tmux =
+    { config, ... }:
 
     let
       colors = config.theme.colors;

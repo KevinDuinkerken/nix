@@ -1,5 +1,6 @@
 {
-  flake.modules.homeManager.fuzzel = { config, ... }:
+  flake.modules.homeManager.fuzzel =
+    { config, ... }:
 
     let
       colors = config.theme.colors;

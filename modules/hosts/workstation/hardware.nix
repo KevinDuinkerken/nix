@@ -1,6 +1,11 @@
 {
   flake.modules.nixos.workstation-hardware =
-    { config, lib, modulesPath, ... }:
+    {
+      config,
+      lib,
+      modulesPath,
+      ...
+    }:
 
     {
       imports = [
@@ -17,9 +22,9 @@
         "sd_mod"
       ];
 
-      boot.initrd.kernelModules = [];
+      boot.initrd.kernelModules = [ ];
       boot.kernelModules = [ "kvm-intel" ];
-      boot.extraModulePackages = [];
+      boot.extraModulePackages = [ ];
 
       fileSystems."/" = {
         device = "/dev/disk/by-uuid/ffd3478e-d38c-400b-8412-0b481f6646d9";
@@ -29,7 +34,10 @@
       fileSystems."/boot" = {
         device = "/dev/disk/by-uuid/0381-5EDD";
         fsType = "vfat";
-        options = [ "fmask=0077" "dmask=0077" ];
+        options = [
+          "fmask=0077"
+          "dmask=0077"
+        ];
       };
 
       swapDevices = [
@@ -42,7 +50,6 @@
 
       hardware.cpu.intel.npu.enable = true;
 
-      hardware.cpu.intel.updateMicrocode =
-        lib.mkDefault config.hardware.enableRedistributableFirmware;
+      hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
     };
 }

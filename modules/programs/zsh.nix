@@ -20,8 +20,7 @@
         "INTERACTIVE_COMMENTS"
       ];
 
-      history.path =
-        "${config.home.homeDirectory}/.zsh_history";
+      history.path = "${config.home.homeDirectory}/.zsh_history";
     };
   };
 }
