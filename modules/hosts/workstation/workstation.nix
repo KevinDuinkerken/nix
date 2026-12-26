@@ -56,6 +56,7 @@
           kevin
           mako
           neovim
+          screenshots
           starship
           tmux
           waybar

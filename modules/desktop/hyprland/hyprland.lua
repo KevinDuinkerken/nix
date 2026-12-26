@@ -306,6 +306,15 @@ hl.bind("XF86AudioMicMute",
     { locked = true })
 
 
+-- Screenshots
+
+hl.bind("Print",
+    hl.dsp.exec_cmd("grim - | wl-copy --type image/png"))
+
+hl.bind("SHIFT + Print",
+    hl.dsp.exec_cmd([[geometry=$(slurp) && grim -g "$geometry" - | wl-copy --type image/png]]))
+
+
 ----------------------
 ---- WINDOW RULES ----
 ----------------------
