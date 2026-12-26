@@ -15,11 +15,18 @@ result-*
 *.pem
 *.p12
 *.pfx
+id_rsa
+id_dsa
+id_ecdsa
+id_ecdsa_sk
+id_ed25519
+id_ed25519_sk
+
+# Local credentials
+credentials.json
+secrets.local.nix
 
 # Editor temporary files
 *.swp
 *.swo
 *~
-
-# macOS
-.DS_Store
